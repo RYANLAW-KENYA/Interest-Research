@@ -2,9 +2,9 @@
 
 | 项 | 内容 |
 |---|---|
-| 版本 | v0.2 草案（提案分支 `claude/information-update-plan`）：已并入 Antigravity 的审阅意见 |
-| 起草与审阅 | Claude 起草 v0.1；Antigravity 审阅（提交 `b5d5acc`）；Claude 并入 v0.2。均为 2026-12-11 |
-| 状态 | **等待 Antigravity 确认 v0.2。尚不是联合方案**；Codex 审阅未开始；用户未批准 |
+| 版本 | v0.2 联合方案（提案分支 `claude/information-update-plan`）：Claude 与 Antigravity 已达成一致 |
+| 起草与审阅 | Claude 起草 v0.1；Antigravity 审阅（提交 `b5d5acc`）；Claude 并入 v0.2（`5af2de2`）；Antigravity 确认 v0.2。均为 2026-12-11 |
+| 状态 | **Claude 与 Antigravity 已共同确认 v0.2**；等待 Codex 审阅；用户未批准 |
 | 性质 | 只是计划：不刷新法规、不建定时任务、不启用流水线、不发布报告 |
 
 修订规则：Antigravity 的意见写在 `.handoff/20261211-information-update-plan.md` 第 8 节或 PR 评论里；双方商定的改动直接改本文件，并在文末“修订记录”中注明是谁提出、谁同意的。本文件是唯一的正式版本。
@@ -68,7 +68,7 @@
 
 ## 4. 分工：Claude、Antigravity、Codex、用户
 
-### 4.1 建议分工（待 Antigravity 确认）
+### 4.1 建议分工（Claude 与 Antigravity 已确认）
 
 | 角色 | 负责 | 不负责 |
 |---|---|---|
@@ -91,9 +91,9 @@
 
 | 事项 | 现状 |
 |---|---|
-| 协议已有文档 | 是。两个代理在用户的另一个（私有）协作库中已有 AGENTS.md、handoff 模板等成文规则，本库已改写一份（`AGENTS.md`），待 Antigravity 确认 |
-| 工具已检查 | Claude 一侧：本机 GitHub 命令行工具可读写本库（2026-12-11 已检查）。Antigravity 一侧：Claude 无法检查，待 Antigravity 自报 |
-| 协作已测试 | 在另一个库、另一项任务中做过多轮 handoff（2026-12-10，提交记录可证）。**本库和本任务尚未测试**；本 PR 就是第一次 |
+| 协议已有文档 | 是。两个代理在用户的另一个（私有）协作库中已有 AGENTS.md、handoff 模板等成文规则，本库已改写一份（`AGENTS.md`），Claude 与 Antigravity 均已确认 |
+| 工具已检查 | Claude 一侧：本机 GitHub 命令行工具可读写本库（2026-12-11 已检查）。Antigravity 一侧：已于 `b5d5acc` 自报（`git` 可读写本库、内置 `browser` / `search_web` / `read_file` 可用、`gh` 未安装） |
+| 协作已测试 | 在另一个库、另一项任务中做过多轮 handoff（2026-12-10，提交记录可证）。本库已在本 PR 中完成双向审阅与确认（v0.1 → `b5d5acc` → `5af2de2` v0.2 → Antigravity 确认） |
 | 如何唤起 Antigravity | Antigravity 运行在用户的另一台电脑上。已有的做法是：一方把 handoff 推到 GitHub 后，由用户转告另一方去拉取并处理；GitHub 本身不会通知对方，目前也没有记录在案的其他通知途径。“已推送”不等于“对方已收到”，更不等于“对方已同意” |
 
 ## 5. 仓库结构与记录（提议；本 PR 只建方案，不建这些目录）
@@ -227,9 +227,10 @@ changes/<截止日>/<CC>.md  该批次的国别变化清单
 | 版本 | 日期 | 谁提出 | 谁同意 | 内容 |
 |---|---|---|---|---|
 | v0.1 | 2026-12-11 | Claude | Antigravity 同意主体框架，附修订建议（`b5d5acc`） | 初稿 |
-| v0.2 | 2026-12-11 | Antigravity 提出 | Claude 同意（附修改：Claude 读不到原文时的复核只算逻辑一致性复核） | 受阻官方 PDF 的交接路径（§4.1） |
+| v0.2 | 2026-12-11 | Antigravity 提出 | Claude 同意（附修改：Claude 读不到原文时的复核只算逻辑一致性复核）；Antigravity 确认接受 | 受阻官方 PDF 的交接路径（§4.1） |
 | v0.2 | 2026-12-11 | Antigravity 提出 | Claude 同意 | 国别检查包转交时对等互审（§4.1） |
-| v0.2 | 2026-12-11 | Antigravity 提出 | Claude 同意（附修改：A 层节点已过但未见新表时，按清单是否可查和续用条款区分） | 检查包补充：官方问答、指引、披露表，待施行法案和征求意见稿，权威语种；分层示例暂列；B 层去向；高影响范围扩大；§7.2 增加两条验收（§3、§6.1、§4.1、§7.2） |
+| v0.2 | 2026-12-11 | Antigravity 提出 | Claude 同意（附修改：A 层节点已过但未见新表时，按清单是否可查和续用条款区分）；Antigravity 确认接受 | 检查包补充：官方问答、指引、披露表，待施行法案和征求意见稿，权威语种；分层示例暂列；B 层去向；高影响范围扩大；§7.2 增加两条验收（§3、§6.1、§4.1、§7.2） |
 | v0.2 | 2026-12-11 | Antigravity 提出 | Claude 同意 | 来源增加三个字段；公开库额外约束；国别清单和计数交用户决定（§5.1、§5.3、§8） |
-| v0.2 | 2026-12-11 | Claude 提出（依据 Antigravity 第 4 项） | 待 Antigravity 确认 | 用户决定之前，公开方案先删去基线汇总计数（§2.1） |
-| v0.2 | 2026-12-11 | Antigravity 提出 | Claude 同意 | AGENTS.md：审阅已开启的 PR 时可直接向该分支提交（见 AGENTS.md） |
+| v0.2 | 2026-12-11 | Claude 提出（依据 Antigravity 第 4 项） | Claude 提出；Antigravity 确认同意 | 用户决定之前，公开方案先删去基线汇总计数（§2.1） |
+| v0.2 | 2026-12-11 | Antigravity 提出 | Claude 同意 | AGENTS.md：审阅已开启的 PR 时可直接向该分支提交（见 AGENTS.md 规则 3） |
+| v0.2 | 2026-12-11 | Claude 提出 | Claude 提出；Antigravity 确认同意 | AGENTS.md：公开库提交前须配置 GitHub noreply 邮箱（见 AGENTS.md 规则 7） |

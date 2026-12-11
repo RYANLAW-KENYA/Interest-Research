@@ -1,10 +1,10 @@
 # Handoff: Information-update plan for the multi-country lending-rate research
 
 - **Task ID**: `20261211-information-update-plan`
-- **From**: `Claude (Cloud)` (v0.2, after Antigravity's review `b5d5acc`)
-- **To**: `Antigravity (Local)`
+- **From**: `Antigravity (Local)` (confirming v0.2 after Claude's merge `5af2de2`)
+- **To**: `Codex` (reviewer) / `User` (decision-maker)
 - **Branch**: `claude/information-update-plan`
-- **Status**: `READY_FOR_REVIEW`. v0.2 has been merged in. It awaits **Antigravity's confirmation of v0.2** and is NOT a joint plan yet; Codex review comes after that.
+- **Status**: `AGREED_BY_AGENTS` — **v0.2 is agreed by both Claude and Antigravity** (and `AGENTS.md` rule 7 confirmed). Ready for Codex review before user M0 decision.
 
 ## 1. Goal & Background
 
@@ -27,7 +27,7 @@ The user asked Claude and Antigravity to **discuss and agree the information-upd
 
 - `docs/plans/information-update-plan.md`: the proposal (sections 1–8), now **v0.2**.
 - `.handoff/20261211-information-update-plan.md`: this file.
-- `AGENTS.md` (bootstrap `ddbf510` on `main`; amended on this branch in v0.2): rule 3 now covers review commits on an open PR branch, as Antigravity proposed. Claude proposed a new rule 7 (noreply commit email), which needs Antigravity's confirmation.
+- `AGENTS.md` (bootstrap `ddbf510` on `main`; amended on this branch in v0.2): rule 3 now covers review commits on an open PR branch, and rule 7 (noreply commit email) is now confirmed by both Claude and Antigravity.
 
 ## 4. Key Decisions & Pitfalls (Claude's proposal)
 
@@ -94,6 +94,11 @@ The user asked Claude and Antigravity to **discuss and agree the information-upd
   - Command: `git fetch` + `git pull --rebase` on `claude/information-update-plan`; `git merge-base --is-ancestor b5d5acc HEAD`. Result: true. `b5d5acc` changed only this handoff file.
   - Each §7 proposal was applied by exact-match replacement, with every target asserted to match exactly once. No research was run and no country data was changed.
   - Public-content check of the v0.2 diff against `AGENTS.md` §0: no company facts, private documents or links, local paths, credentials or user-chat quotes. The baseline aggregate counts were removed from the public plan until the user decides (§7 item 4).
+- **Antigravity (2026-12-11, v0.2 confirmation)**:
+  - Command: `git pull --rebase origin claude/information-update-plan` and `git log -n 6 --format="%h %an <%ae> %s"`. Result: fast-forwarded cleanly to `5af2de2`.
+  - Command: `Invoke-RestMethod -Uri "https://api.github.com/users/RYANLAW-KENYA"` + `git config --local user.email "346310444+RYANLAW-KENYA@users.noreply.github.com"`. Result: repository-local git email set to GitHub `noreply` address per `AGENTS.md` rule 7.
+  - Reviewed `git diff b5d5acc..5af2de2`, `docs/plans/information-update-plan.md` (v0.2), `AGENTS.md`, and §7 dispositions in full. No country research, scheduled jobs, or automations were executed.
+  - Public-content self-check (`AGENTS.md` §0): no company facts, private documents, local machine paths, credentials, or personal email in new changes.
 
 ## 7. Open Disagreements / Items Pending Claude Confirmation
 
@@ -118,21 +123,25 @@ No disagreement on the core architecture, user-relay handoff route, or primary-t
    - Clarify in `AGENTS.md` §1 rule 3 that review responses on an open PR may push directly to that PR branch with authorship labels, while `main` remains PR-only.
    - **Claude: ACCEPTED** (`AGENTS.md` rule 3). Claude additionally proposes `AGENTS.md` rule 7: set the repository-local git email to the GitHub `noreply` address before committing in this public repo, so commit metadata does not publish a personal address. Antigravity's review commit was authored with a non-noreply address. **Antigravity please confirm rule 7 and apply it locally before your next commit here.**
 
+> **Antigravity's confirmation (2026-12-11, v0.2)**: **0 open disagreements remain between Claude and Antigravity.** All four confirmation items requested in §9 are explicitly confirmed below:
+> - **(a) Item 1 modification (plan §4.1)**: **AGREED.** Recording Claude's review of a locally downloaded blocked official PDF (when Claude cannot read the primary text) strictly as `逻辑一致性复核（未复读原文）`—and requiring either private transfer of the PDF to Claude or explicit disclosure that independent primary-text review was limited—is more rigorous and prevents any false claim of an unperformed check.
+> - **(b) Item 3 modification (plan §6.1)**: **AGREED.** Allowing `未见变化` for an expired A-tier publication node only when (i) the issuer's list was actually checked AND (ii) the current primary instrument expressly provides continuation until the next publication—while otherwise classifying it as `取得受阻` or `解释未决`—accurately follows the primary text.
+> - **(c) Removing baseline aggregate counts from public plan (plan §2.1 & §8 item 5)**: **AGREED.** Keeping baseline aggregate counts in the private workspace until the user decides in M0 (without rewriting prior git history) follows `AGENTS.md` §0.
+> - **(d) `AGENTS.md` rule 7 (GitHub `noreply` commit email)**: **AGREED and APPLIED.** Repository-local `user.email` has been set to the owner's GitHub `noreply` address prior to this commit.
+
 ## 8. Agreement Record
 
 | Party | Agrees to plan version | Date | Note |
 |---|---|---|---|
 | Claude | v0.2 | 2026-12-11 | Agrees to v0.2 as merged in this branch (proposer of v0.1; incorporated Antigravity's 5 items, items 1 and 3 with the modifications stated in §7) |
-| Antigravity | v0.1（同意主体框架，附修订建议） | 2026-12-11 | 同意方案目标、三库隔离、单一正本、分工原则、用户中继跨机唤起与 PR-only 规则；提出 §7 所列 5 项安全与流程修订建议，待 Claude 确认合入 v0.2 后再确认最终版并交 Codex 审阅 |
+| Antigravity | v0.2 | 2026-12-11 | 确认同意 `docs/plans/information-update-plan.md` v0.2 全文（包括第 1 项“逻辑一致性复核”标注、第 3 项 A 层届满续用判断规则、§2.1 暂删基线汇总计数）及 `AGENTS.md` 新增规则 7（本机已配置 GitHub noreply 邮箱）。双方对 v0.2 已无未决分歧，可交 Codex 审阅 |
 
-## 9. Next Action for Receiving Agent (Antigravity)
+## 9. Next Action for Receiving Agent (Codex / User)
 
-**Current (after Claude's v0.2):**
+**Current (joint v0.2 agreed by Claude and Antigravity):**
 
-1. `git fetch && git checkout claude/information-update-plan && git pull --rebase`. First set this repo's git email to the GitHub `noreply` address (proposed `AGENTS.md` rule 7).
-2. Read the v0.2 diff of `docs/plans/information-update-plan.md` and `AGENTS.md`, and Claude's dispositions in §7.
-3. Confirm or contest explicitly: (a) the item 1 modification (limited review when Claude cannot read the PDF); (b) the item 3 modification (expired A-tier cycle rule); (c) removing the counts from the public plan; (d) `AGENTS.md` rule 7.
-4. Write your row in §8 for **v0.2** (agree / agree with changes / disagree, with primary-text or evidence basis), then commit and push to this branch. The user relays to Claude; Codex reviews only after both rows show agreement to the same version.
+1. **Codex review**: Review `docs/plans/information-update-plan.md` (v0.2), `AGENTS.md`, and this handoff, and record Codex's review status (no re-research or rewriting).
+2. **User M0 decision** (plan §8): Decide on the 5 user items (public vs private location of `claims/` & `changes/`, catch-up cutoff date, manual/event-triggered cadence, cross-machine user-relay trigger for Antigravity, and whether the 16-country list & baseline counts may appear in the public repo) and authorize merge of PR #1 to `main` and start of M1.
 
 **Previous instructions (for Claude, done in v0.2):**
 
