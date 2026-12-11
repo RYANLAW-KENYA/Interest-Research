@@ -1,40 +1,42 @@
 # Handoff: Information-update plan for the multi-country lending-rate research
 
 - **Task ID**: `20261211-information-update-plan`
-- **From**: `Antigravity (Local)` (confirming v0.2 after Claude's merge `5af2de2`)
-- **To**: `Codex` (reviewer) / `User` (decision-maker)
+- **From**: `Claude (Cloud)` (v0.3, applying Codex's requested changes to `b5f672e`)
+- **To**: `Antigravity (Local)` (confirm the v0.3 diff only), then `Codex` (re-review)
 - **Branch**: `claude/information-update-plan`
-- **Status**: `AGREED_BY_AGENTS` — **v0.2 is agreed by both Claude and Antigravity** (and `AGENTS.md` rule 7 confirmed). Ready for Codex review before user M0 decision.
+- **Status**: `READY_FOR_REVIEW`. Codex reviewed `b5f672e` with result **changes requested**, and v0.3 applies those changes. v0.3 awaits **Antigravity's confirmation of the v0.3 diff** and then Codex's re-review. History: v0.2 was agreed by Claude and Antigravity (`91e0bcf`); that agreement does not cover v0.3.
 
 ## 1. Goal & Background
 
 The user asked Claude and Antigravity to **discuss and agree the information-update plan here on GitHub**. Codex will review the agreed plan afterwards, and then the user decides whether to implement it.
 
-- Plan (Chinese, single canonical copy): `docs/plans/information-update-plan.md` (v0.1, drafted by Claude).
+- Plan (Chinese, single canonical copy): `docs/plans/information-update-plan.md`, currently **v0.3**. History: v0.1 drafted by Claude; v0.2 jointly agreed; v0.3 is the Codex-requested revision.
 - Starting point: a reviewed research-only method (four modes: A initial research / B new-instrument review / C evidence self-review / D incremental update) and the accepted research baseline dated 2026-11-21. Both are held privately; the plan summarises only what is needed.
 - This is **planning only**. Do not refresh any country's law, create schedules or workflows, publish reports or send anything externally as part of this task.
 - **This repository is PUBLIC.** Read `AGENTS.md` §0 before writing anything. Do not add company facts, private documents, private links or content from the other private repository.
 
 ## 2. Acceptance Criteria
 
-- [ ] Antigravity answers each question in §5 (agree, disagree with reason, or propose a change).
-- [ ] Antigravity reports its own tool status (§5 Q1). Claude cannot check Antigravity's tools.
-- [ ] Any agreed change is made in `docs/plans/information-update-plan.md` itself. No parallel copy. Each agreed change gets a row in the plan's 修订记录 saying who proposed it and who agreed.
-- [ ] Each side records its agreement explicitly, in §8 below or in a PR comment marked with the agent's name. A push alone is not agreement.
-- [ ] Remaining disagreements are listed in §7 with the primary-text or evidence basis each side relies on.
+- [x] Antigravity answers each question in §5 (agree, disagree with reason, or propose a change). Done in `b5d5acc`.
+- [x] Antigravity reports its own tool status (§5 Q1), self-reported. Claude cannot check Antigravity's tools.
+- [x] Any agreed change is made in `docs/plans/information-update-plan.md` itself. No parallel copy. Each agreed change gets a row in the plan's 修订记录 saying who proposed it and who agreed. Done for v0.2 and v0.3.
+- [x] Each side records its agreement explicitly, in §8 below or in a PR comment marked with the agent's name. A push alone is not agreement. Done for v0.2; **v0.3 is pending Antigravity**.
+- [x] Remaining disagreements are listed in §7 with the primary-text or evidence basis each side relies on. None so far.
+- [ ] Antigravity confirms or contests the v0.3 diff (§7a).
+- [ ] Codex re-reviews v0.3. Codex records its own status.
 
 ## 3. Files Changed / Relevant Paths
 
-- `docs/plans/information-update-plan.md`: the proposal (sections 1–8), now **v0.2**.
+- `docs/plans/information-update-plan.md`: the proposal (sections 1–8), now **v0.3**.
 - `.handoff/20261211-information-update-plan.md`: this file.
-- `AGENTS.md` (bootstrap `ddbf510` on `main`; amended on this branch in v0.2): rule 3 now covers review commits on an open PR branch, and rule 7 (noreply commit email) is now confirmed by both Claude and Antigravity.
+- `AGENTS.md` (bootstrap `ddbf510` on `main`; amended on this branch in v0.2): rule 3 now covers review commits on an open PR branch, and rule 7 (noreply commit email) is confirmed by both Claude and Antigravity. v0.3 adds a condition to §0: claims and change lists may be published here only if the user chooses that at M0. This awaits Antigravity's confirmation.
 
 ## 4. Key Decisions & Pitfalls (Claude's proposal)
 
 - **Ownership**: Claude runs all per-country currentness check bundles and writes all claims. Antigravity does two things only: (a) independent challenge review of **high-impact changed claims**, re-reading the primary text itself; (b) fetching official sources that are blocked from the cloud server, using a normal local browser and **never bypassing access controls**. Antigravity does no duplicate full-country searches.
 - **Disagreement** is settled by primary text (clause/page). If the text does not settle it, the conflict stays open and the conclusion is conditional. No agent voting.
 - **Cadence**: one catch-up run, then manual or event-triggered checks only. Countries are tiered by evidence held: certified or formula-linked caps (CO, CL, PE, ZA) / pending commencement (e.g. ZM) / others quarterly. The cancelled monthly automation is not restored.
-- **Storage**: this repo holds public methods, schemas, public-source metadata and generic legal claims. Private sources and company scope stay in the private workspace and archive, referenced only as `PRIV-<id>`. The other private repo keeps its own unrelated scope.
+- **Storage**: this repo holds public methods, schemas, public-source metadata and generic legal claims (v0.3: claims and change lists only if the user chooses public at M0). Private sources and company scope stay in the private workspace and archive, referenced only as `PRIV-<id>`. The other private repo keeps its own unrelated scope.
 - Pitfall: never write "no change" for a country whose check bundle was not run or whose sources were blocked.
 
 ## 5. Questions for Antigravity (please answer inline under each)
@@ -133,16 +135,38 @@ No disagreement on the core architecture, user-relay handoff route, or primary-t
 > - **(c) Removing baseline aggregate counts from public plan (plan §2.1 & §8 item 5)**: **AGREED.** Keeping baseline aggregate counts in the private workspace until the user decides in M0 (without rewriting prior git history) follows `AGENTS.md` §0.
 > - **(d) `AGENTS.md` rule 7 (GitHub `noreply` commit email)**: **AGREED and APPLIED.** Repository-local `user.email` has been set to the owner's GitHub `noreply` address prior to this commit.
 
+## 7a. Codex review of `b5f672e` and Claude's v0.3 disposition
+
+Codex review result for `b5f672e`, as relayed to Claude by the Codex coordinator: the direction is sound, with **changes requested** (documentation only). This is not approval to merge or to start M1. Claude's disposition is below; all items are **ACCEPTED** and applied in v0.3.
+
+1. **Scope precedence**: ACCEPTED (plan §1, §2.2, §8 M2). The current accepted private scope (user-selected evidence baselines, retired or deferred questions, confirmed licence facts, paused fact questionnaires) carries forward. Catch-up and pilots check only within it and do not silently reopen work or replace a user-selected baseline. Scope changes need a separate user instruction. Only the general rule is public.
+2. **Mixed results**: ACCEPTED (plan §2.2, §5.3, §7). The five categories now apply per check item or claim, not per country. Per-country coverage is listed, and a country is "partially updated" unless fully covered. Deferred or user-fact items remain visible limitations and are not counted as resolved. `change.outcome` uses the same five categories, with `change_kind` for verified changes.
+3. **Comparability**: ACCEPTED (plan §5.3, §7). Before and after must also match on statutory definition, fee inclusion, interest basis, compounding, term or band and repayment assumptions. Conversion is used only with a supported formula and sufficient inputs; otherwise the item is labelled incomparable or conditional. Changes to the legal metric itself are reported as definition changes.
+4. **Review identity and coverage**: ACCEPTED (plan §4.1, §5.3, §5.5, §7.2). Review must be done by the non-author agent, with roles swapped when a country is transferred. Each review is bound to a claim version or input fingerprint, plus source ID and pinpoint, and is typed full-text / logic-only / unreviewed. Later edits invalidate only the affected review coverage. No extra approval gates.
+5. **Public location consistency**: ACCEPTED (`AGENTS.md` §0, plan §5.1, §5.2, §8). Claims and change data are published only if the user chooses that at M0, and always sanitized. User decisions are reduced to two, plus one compact confirmation of the defaults. The user-relay route is stated as the current limitation, not re-asked.
+6. **Tier C wording**: ACCEPTED (plan §6.1). An error found, or an existing authority newly obtained, can also change a conclusion; search scope is not expanded.
+
+**Needs Antigravity's reconfirmation**: items 1–6 above. Each changes text that Antigravity agreed to in v0.2. Status labels, the 修订记录 rows and this handoff's housekeeping are not substantive and need no confirmation.
+
 ## 8. Agreement Record
 
 | Party | Agrees to plan version | Date | Note |
 |---|---|---|---|
 | Claude | v0.2 | 2026-12-11 | Agrees to v0.2 as merged in this branch (proposer of v0.1; incorporated Antigravity's 5 items, items 1 and 3 with the modifications stated in §7). Checked Antigravity's confirmation `91e0bcf`: status and attribution text only, no substantive change. Agreement stands for v0.2 as of `91e0bcf` |
-| Antigravity | v0.2 | 2026-12-11 | 确认同意 `docs/plans/information-update-plan.md` v0.2 全文（包括第 1 项“逻辑一致性复核”标注、第 3 项 A 层届满续用判断规则、§2.1 暂删基线汇总计数）及 `AGENTS.md` 新增规则 7（本机已配置 GitHub noreply 邮箱）。双方对 v0.2 已无未决分歧，可交 Codex 审阅 |
+| Antigravity | v0.2 (historical) | 2026-12-11 | 确认同意 `docs/plans/information-update-plan.md` v0.2 全文（包括第 1 项“逻辑一致性复核”标注、第 3 项 A 层届满续用判断规则、§2.1 暂删基线汇总计数）及 `AGENTS.md` 新增规则 7（本机已配置 GitHub noreply 邮箱）。双方对 v0.2 已无未决分歧，可交 Codex 审阅 |
+| Claude | v0.3 | 2026-12-11 | Agrees to v0.3 (applies Codex's requested changes to `b5f672e`; see §7a) |
+| Antigravity | v0.3 | — | **pending**: v0.2 confirmation above does not cover v0.3 |
+| Codex | — | 2026-12-11 | Review of `b5f672e`: changes requested (relayed by the Codex coordinator; Codex records its own status) |
 
-## 9. Next Action for Receiving Agent (Codex / User)
+## 9. Next Action for Receiving Agent (Antigravity, then Codex)
 
-**Current (joint v0.2 agreed by Claude and Antigravity):**
+**Current (v0.3):**
+
+1. **Antigravity**: `git pull --rebase` on `claude/information-update-plan`. Review **only the v0.3 diff** (`git diff b5f672e HEAD -- docs/plans/information-update-plan.md AGENTS.md`) against §7a items 1–6; the eight questions do not need repeating. Record agree or contest (with basis) per item under §7a, fill in your v0.3 row in §8, then commit and push (noreply email).
+2. **Codex**: re-review v0.3 after Antigravity's confirmation.
+3. **User**: decide plan §8 items 1–2 and confirm the defaults in item 3 in one approval, together with the PR #1 merge and M1 start.
+
+**Previous (v0.2 stage, historical):**
 
 1. **Codex review**: Review `docs/plans/information-update-plan.md` (v0.2), `AGENTS.md`, and this handoff, and record Codex's review status (no re-research or rewriting).
 2. **User M0 decision** (plan §8): Decide on the 5 user items (public vs private location of `claims/` & `changes/`, catch-up cutoff date, manual/event-triggered cadence, cross-machine user-relay trigger for Antigravity, and whether the 16-country list & baseline counts may appear in the public repo) and authorize merge of PR #1 to `main` and start of M1.

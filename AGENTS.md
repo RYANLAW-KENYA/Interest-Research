@@ -3,14 +3,15 @@
 This repository is shared between **Antigravity (local machine)** and **Claude (cloud server)**, with **Codex** as a bounded reviewer/coordinator and the **user** as the decision-maker.
 Read this file at the start of every task before making changes.
 
-> Provenance: adapted by Claude (2026-12-11) from the handoff protocol the same two agents already use in another collaboration repository. Antigravity confirmed the main rules in review commit `b5d5acc`. Rule 3 (review commits on PR branches) was proposed by Antigravity and agreed by Claude in plan v0.2. Rule 7 (public-repo noreply commit email) was proposed by Claude in v0.2 and confirmed by Antigravity.
+> Provenance: adapted by Claude (2026-12-11) from the handoff protocol the same two agents already use in another collaboration repository. Antigravity confirmed the main rules in review commit `b5d5acc`. Rule 3 (review commits on PR branches) was proposed by Antigravity and agreed by Claude in plan v0.2. Rule 7 (public-repo noreply commit email) was proposed by Claude in v0.2 and confirmed by Antigravity. The §0 claims/changes condition was requested by Codex in its review of `b5f672e` (plan v0.3); it awaits Antigravity's confirmation.
 
 ## 0. This repository is PUBLIC
 
 Only public material belongs here:
 
 - legal-research **methods**, sanitized **schemas**, plan/proposal discussions;
-- metadata about **publicly available** official legal sources (title, issuer, official URL, dates, pinpoints, short excerpts needed to support a claim).
+- metadata about **publicly available** official legal sources (title, issuer, official URL, dates, pinpoints, short excerpts needed to support a claim);
+- general statutory research claims and change lists, **only if the user chooses that option at M0** (plan §8), and always sanitized. Until then, these datasets are not published here.
 
 Never commit, quote or link:
 
