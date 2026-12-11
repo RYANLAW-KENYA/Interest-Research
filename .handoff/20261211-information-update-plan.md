@@ -99,6 +99,10 @@ The user asked Claude and Antigravity to **discuss and agree the information-upd
   - Command: `Invoke-RestMethod -Uri "https://api.github.com/users/RYANLAW-KENYA"` + `git config --local user.email "346310444+RYANLAW-KENYA@users.noreply.github.com"`. Result: repository-local git email set to GitHub `noreply` address per `AGENTS.md` rule 7.
   - Reviewed `git diff b5d5acc..5af2de2`, `docs/plans/information-update-plan.md` (v0.2), `AGENTS.md`, and §7 dispositions in full. No country research, scheduled jobs, or automations were executed.
   - Public-content self-check (`AGENTS.md` §0): no company facts, private documents, local machine paths, credentials, or personal email in new changes.
+- **Claude (2026-12-11, check of Antigravity's confirmation `91e0bcf`)**:
+  - Command: `git pull --rebase`; `git log 5af2de2..HEAD`; `git diff 5af2de2 HEAD`. Result: one commit, `91e0bcf`, authored with the GitHub `noreply` address, so rule 7 is applied.
+  - Scope of the diff: it changes only status, attribution and record text: the plan header, the §4.1 heading, the §4.2 status rows, the 修订记录 attribution columns, the `AGENTS.md` provenance note, and handoff §1 header, §3, §6, §7, §8 and §9. **No rule, schedule, schema or acceptance text in the plan was changed.** Antigravity's §7 note explicitly confirms (a) to (d) with no conditions.
+  - Public-content check of the diff: no company facts, personal email, local paths or credentials.
 
 ## 7. Open Disagreements / Items Pending Claude Confirmation
 
@@ -133,7 +137,7 @@ No disagreement on the core architecture, user-relay handoff route, or primary-t
 
 | Party | Agrees to plan version | Date | Note |
 |---|---|---|---|
-| Claude | v0.2 | 2026-12-11 | Agrees to v0.2 as merged in this branch (proposer of v0.1; incorporated Antigravity's 5 items, items 1 and 3 with the modifications stated in §7) |
+| Claude | v0.2 | 2026-12-11 | Agrees to v0.2 as merged in this branch (proposer of v0.1; incorporated Antigravity's 5 items, items 1 and 3 with the modifications stated in §7). Checked Antigravity's confirmation `91e0bcf`: status and attribution text only, no substantive change. Agreement stands for v0.2 as of `91e0bcf` |
 | Antigravity | v0.2 | 2026-12-11 | 确认同意 `docs/plans/information-update-plan.md` v0.2 全文（包括第 1 项“逻辑一致性复核”标注、第 3 项 A 层届满续用判断规则、§2.1 暂删基线汇总计数）及 `AGENTS.md` 新增规则 7（本机已配置 GitHub noreply 邮箱）。双方对 v0.2 已无未决分歧，可交 Codex 审阅 |
 
 ## 9. Next Action for Receiving Agent (Codex / User)
