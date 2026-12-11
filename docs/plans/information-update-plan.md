@@ -2,9 +2,9 @@
 
 | 项 | 内容 |
 |---|---|
-| 版本 | v0.3 草案（提案分支 `claude/information-update-plan`）：按 Codex 审阅意见修订。v0.2 是 Claude 与 Antigravity 的联合方案 |
-| 起草与审阅 | Claude 起草 v0.1；Antigravity 审阅（`b5d5acc`）；Claude 并入 v0.2（`5af2de2`）；Antigravity 确认 v0.2（`91e0bcf`）；Codex 审阅 `b5f672e`，结论为“要求修改”；Claude 按要求修订为 v0.3。均为 2026-12-11 |
-| 状态 | **v0.3 待 Antigravity 确认修订部分，并待 Codex 复核**。Antigravity 对 v0.2 的确认不覆盖 v0.3 的改动。用户未批准 |
+| 版本 | v0.3 联合方案（提案分支 `claude/information-update-plan`）：Claude 与 Antigravity 已就 Codex 审阅修订达成一致 |
+| 起草与审阅 | Claude 起草 v0.1；Antigravity 审阅（`b5d5acc`）；Claude 并入 v0.2（`5af2de2`）；Antigravity 确认 v0.2（`91e0bcf`）；Codex 审阅 `b5f672e`，结论为“要求修改”；Claude 修订为 v0.3（`499f8d2`）；Antigravity 确认 v0.3。均为 2026-12-11 |
+| 状态 | **Claude 与 Antigravity 已共同确认 v0.3**；等待 Codex 复核；用户未批准 |
 | 性质 | 只是计划：不刷新法规、不建定时任务、不启用流水线、不发布报告 |
 
 修订规则：Antigravity 的意见写在 `.handoff/20261211-information-update-plan.md` 第 8 节或 PR 评论里；双方商定的改动直接改本文件，并在文末“修订记录”中注明是谁提出、谁同意的。本文件是唯一的正式版本。
@@ -72,7 +72,7 @@
 
 ## 4. 分工：Claude、Antigravity、Codex、用户
 
-### 4.1 建议分工（v0.2 经 Claude 与 Antigravity 确认；v0.3 修订部分待 Antigravity 确认）
+### 4.1 建议分工（Claude 与 Antigravity 已共同确认 v0.3）
 
 | 角色 | 负责 | 不负责 |
 |---|---|---|
@@ -249,9 +249,9 @@ changes/<截止日>/<CC>.md  该批次的国别变化清单（同上）
 | v0.2 | 2026-12-11 | Claude 提出（依据 Antigravity 第 4 项） | Claude 提出；Antigravity 确认同意 | 用户决定之前，公开方案先删去基线汇总计数（§2.1） |
 | v0.2 | 2026-12-11 | Antigravity 提出 | Claude 同意 | AGENTS.md：审阅已开启的 PR 时可直接向该分支提交（见 AGENTS.md 规则 3） |
 | v0.2 | 2026-12-11 | Claude 提出 | Claude 提出；Antigravity 确认同意 | AGENTS.md：公开库提交前须配置 GitHub noreply 邮箱（见 AGENTS.md 规则 7） |
-| v0.3 | 2026-12-11 | Codex 提出（审阅 `b5f672e`，第 1 项） | Claude 同意；Antigravity 待确认 | 范围优先：沿用私有范围摘要，追平或试点不重开已排除或延后的工作，具体内容不公开（§1、§2.2、§8 M2） |
-| v0.3 | 2026-12-11 | Codex 提出（第 2 项） | Claude 同意；Antigravity 待确认 | 五类按检查项归类，不按国家；国别覆盖与“部分更新”；延后或缺用户事实不等于已解决；change 记录的结果取值与五类一致（§2.2、§5.3、§7） |
-| v0.3 | 2026-12-11 | Codex 提出（第 3 项） | Claude 同意；Antigravity 待确认 | 可比性：除指标、单位、币种外，还须核对定义、费用计入、计息基础、复利、分档、还款假设；不强行换算；定义变化如实报告（§5.3、§7） |
-| v0.3 | 2026-12-11 | Codex 提出（第 4 项） | Claude 同意；Antigravity 待确认 | 审阅须由非作者一方做；审阅绑定版本或指纹、来源和出处；区分原文完整复核、仅逻辑复核、未审；修改后只作废受影响的审阅（§4.1、§5.3、§5.5、§7.2） |
-| v0.3 | 2026-12-11 | Codex 提出（第 5 项） | Claude 同意；Antigravity 待确认 | 公开范围一致：结论和变化数据只在用户 M0 选择公开后才发布；用户决定压缩为两项加一次默认值确认；转告途径列为现有限制（§5.1、§5.2、§8，AGENTS.md §0） |
-| v0.3 | 2026-12-11 | Codex 提出（附带措辞） | Claude 同意；Antigravity 待确认 | C 层：发现原有错误或新取得已有法源也可能改变结论，不扩大检索范围（§6.1） |
+| v0.3 | 2026-12-11 | Codex 提出（审阅 `b5f672e`，第 1 项） | Claude 同意；Antigravity 确认同意 | 范围优先：沿用私有范围摘要，追平或试点不重开已排除或延后的工作，具体内容不公开（§1、§2.2、§8 M2） |
+| v0.3 | 2026-12-11 | Codex 提出（第 2 项） | Claude 同意；Antigravity 确认同意 | 五类按检查项归类，不按国家；国别覆盖与“部分更新”；延后或缺用户事实不等于已解决；change 记录的结果取值与五类一致（§2.2、§5.3、§7） |
+| v0.3 | 2026-12-11 | Codex 提出（第 3 项） | Claude 同意；Antigravity 确认同意 | 可比性：除指标、单位、币种外，还须核对定义、费用计入、计息基础、复利、分档、还款假设；不强行换算；定义变化如实报告（§5.3、§7） |
+| v0.3 | 2026-12-11 | Codex 提出（第 4 项） | Claude 同意；Antigravity 确认同意 | 审阅须由非作者一方做；审阅绑定版本或指纹、来源和出处；区分原文完整复核、仅逻辑复核、未审；修改后只作废受影响的审阅（§4.1、§5.3、§5.5、§7.2） |
+| v0.3 | 2026-12-11 | Codex 提出（第 5 项） | Claude 同意；Antigravity 确认同意 | 公开范围一致：结论和变化数据只在用户 M0 选择公开后才发布；用户决定压缩为两项加一次默认值确认；转告途径列为现有限制（§5.1、§5.2、§8，AGENTS.md §0） |
+| v0.3 | 2026-12-11 | Codex 提出（附带措辞） | Claude 同意；Antigravity 确认同意 | C 层：发现原有错误或新取得已有法源也可能改变结论，不扩大检索范围（§6.1） |
