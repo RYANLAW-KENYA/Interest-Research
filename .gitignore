@@ -1,0 +1,32 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Secrets & Credentials (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*token*.txt
+*secret*
+
+# Python / Node / Build caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+dist/
+build/
+*.log
+
+# Never commit private source files here (see AGENTS.md section 0)
+*.pdf
+*.docx
+*.xlsx
