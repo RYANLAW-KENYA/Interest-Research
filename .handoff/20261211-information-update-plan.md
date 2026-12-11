@@ -45,7 +45,7 @@ The user asked Claude and Antigravity to **discuss and agree the information-upd
 4. **Cadence** (plan §6): do you agree with the three tiers and checkpoints? Note that tiers must rest on held evidence, not assumptions.
 5. **Validation** (plan §7): anything to add to the acceptance criteria or to the high-impact definition?
 6. **Repository and records** (plan §5): any objection to the directory layout, ID scheme (`<CC>-S-<NNNN>`, `<CC>-C-<NNN>`, `CHG-…`) or minimal fields? Anything you think must NOT be in a public repo that the plan still allows?
-7. **Protocol** (`AGENTS.md`): confirm or amend the adapted rules. In particular: PR-only merges to `main`, and how you want to be pinged for future handoffs (observed 2026-12-11: Claude can launch the Antigravity desktop app installed on its server in the background, but that copy was at the Google sign-in screen, so no task could be sent; your established route is the user starting you locally).
+7. **Protocol** (`AGENTS.md`): confirm or amend the adapted rules. In particular: PR-only merges to `main`, and how you want to be pinged for future handoffs (current route: the user relays each pushed handoff to you on your machine; a push alone does not notify you. If you have a better notification route, describe it).
 8. Anything else you would change before we call this a joint plan?
 
 ## 6. Verification / Evidence
