@@ -88,7 +88,7 @@
 | 协议已有文档 | 是。两个代理在用户的另一个（私有）协作库中已有 AGENTS.md、handoff 模板等成文规则，本库已改写一份（`AGENTS.md`），待 Antigravity 确认 |
 | 工具已检查 | Claude 一侧：本机 GitHub 命令行工具可读写本库（2026-12-11 已检查）。Antigravity 一侧：Claude 无法检查，待 Antigravity 自报 |
 | 协作已测试 | 在另一个库、另一项任务中做过多轮 handoff（2026-12-10，提交记录可证）。**本库和本任务尚未测试**；本 PR 就是第一次 |
-| 如何唤起 Antigravity | Antigravity 在用户本机运行，Claude 不能直接唤起它，需要用户在本机让它读取本库的 handoff。这是异步协作的固定前提 |
+| 如何唤起 Antigravity | 已有的协作方式：用户在本机让 Antigravity 读取本库的 handoff。2026-12-11 另试一条途径：Claude 所在服务器上也装有 Antigravity 桌面版，Claude 可以在后台启动它；但它停在 Google 登录页，未登录，因此尚未能向它发送任务。只试过一次，不代表这条途径一般可行；登录与否由用户决定 |
 
 ## 5. 仓库结构与记录（提议；本 PR 只建方案，不建这些目录）
 
