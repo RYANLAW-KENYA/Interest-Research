@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schema/source.schema.json",
+  "title": "Public official source record (plan v0.3 section 5.3)",
+  "description": "One line per source in sources/<CC>.jsonl. Public official material only; no private references other than an opaque PRIV-<id>.",
+  "type": "object",
+  "required": ["id", "title", "issuer", "official_url", "text_type", "instrument_status", "dates", "retrieved_by", "access_status", "authoritative_language"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Z]{2}-S-[0-9]{4}$"},
+    "title": {"type": "string"},
+    "issuer": {"type": "string"},
+    "official_url": {"type": "string"},
+    "text_type": {"enum": ["official_original", "official_archive", "third_party_full_text", "scan_or_ocr", "official_statement"]},
+    "instrument_status": {"enum": ["draft", "enacted", "in_force", "repealed", "suspended", "not_applicable", "pending_verification"]},
+    "dates": {
+      "type": "object",
+      "properties": {
+        "instrument": {"type": "string"},
+        "signed": {"type": "string"},
+        "published": {"type": "string"},
+        "effective": {"type": "string"},
+        "calculation_period": {"type": "string"},
+        "retrieved": {"type": "string"},
+        "checked_at": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "identifiers": {"type": "object", "description": "Public identifiers such as gazette edition number, CVE, repository norm id, bill number."},
+    "public_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Only for publicly obtainable official files."},
+    "pinpoints": {"type": "array", "items": {"type": "string"}},
+    "excerpt": {"type": "string", "maxLength": 600, "description": "Short clause excerpt only."},
+    "private_ref": {"type": "string", "pattern": "^PRIV-[A-Za-z0-9-]+$"},
+    "retrieved_by": {"enum": ["Claude", "Antigravity", "User", "none"]},
+    "access_status": {"enum": ["accessible", "blocked", "pending"]},
+    "access_notes": {"type": "string"},
+    "authoritative_language": {"type": "string"},
+    "supersedes": {"type": "string"}
+  },
+  "additionalProperties": false
+}

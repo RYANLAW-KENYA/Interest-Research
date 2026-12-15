@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schema/claim.schema.json",
+  "title": "Legal claim record (plan v0.3 section 5.3)",
+  "description": "Schema only. Claim data stays private until the user chooses publication at M0.",
+  "type": "object",
+  "required": ["id", "statement", "basis", "source_ids", "applicability", "currentness", "review"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Z]{2}-C-[0-9]{3}$"},
+    "statement": {"type": "string"},
+    "basis": {"enum": ["primary_text", "inference", "no_basis"]},
+    "source_ids": {"type": "array", "items": {"type": "string"}},
+    "pinpoint": {"type": "string"},
+    "excerpt": {"type": "string", "maxLength": 600},
+    "applicability": {
+      "type": "object",
+      "properties": {"lender_category": {"type": "string"}, "product": {"type": "string"}, "conditions": {"type": "string"}, "confirmed": {"type": "boolean"}}
+    },
+    "currentness": {
+      "type": "object",
+      "required": ["content_last_checked", "currentness_checked_as_of", "lists_checked"],
+      "properties": {"content_last_checked": {"type": "string"}, "currentness_checked_as_of": {"type": "string"}, "lists_checked": {"type": "array", "items": {"type": "string"}}}
+    },
+    "open_questions": {"type": "array", "items": {"type": "string"}},
+    "review": {
+      "type": "object",
+      "required": ["author", "independent"],
+      "properties": {
+        "author": {"type": "string"},
+        "self_check": {"type": "string"},
+        "independent": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["reviewer", "type", "input_version", "date", "result"],
+            "properties": {
+              "reviewer": {"type": "string"},
+              "type": {"enum": ["full_primary_text", "logic_only", "not_reviewed"]},
+              "input_version": {"type": "string", "description": "Commit id or content hash reviewed."},
+              "source_ids": {"type": "array", "items": {"type": "string"}},
+              "pinpoints": {"type": "array", "items": {"type": "string"}},
+              "date": {"type": "string"},
+              "result": {"enum": ["agree", "disagree", "cannot_verify"]},
+              "lapsed": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    }
+  }
+}
