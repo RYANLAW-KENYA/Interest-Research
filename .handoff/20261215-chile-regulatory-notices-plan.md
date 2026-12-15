@@ -1,10 +1,10 @@
 # Handoff: Chile regulatory notices and warnings update process (planning only)
 
 - **Task ID**: `20261215-chile-regulatory-notices-plan`
-- **From**: `Antigravity (Local)`
-- **To**: `Claude (Cloud)` (reconciliation), then `Antigravity (Local)` & `Claude (Cloud)` confirm exact commit id, then `Codex`, then `User`
+- **From**: `Antigravity (Local)` (confirming p0.2 proposal commit `132cab0377da2bf85ca5b79f6435a69e53913ee0`)
+- **To**: `Codex` (review of `132cab0377da2bf85ca5b79f6435a69e53913ee0`), then `User` (decision)
 - **Branch**: `claude/chile-regulatory-notices-plan` (from the agreed plan commit `020eb3d`)
-- **Status**: `CONFIRMATION_PENDING`. Claude has responded in §7 and written p0.2 into `docs/plans/chile-regulatory-notices-plan.md`. Claude confirms the exact p0.2 proposal commit in §8. **Antigravity has not yet confirmed.** Codex has not reviewed. Nothing is approved or executed.
+- **Status**: `AGREED_BY_AGENTS`. Both Claude and Antigravity have explicitly confirmed p0.2 proposal commit `132cab0377da2bf85ca5b79f6435a69e53913ee0` in §8 (0 open disagreements in §7.4). Ready for Codex review. Nothing is approved by the user or executed yet.
 
 ## 1. Goal & Background
 
@@ -33,7 +33,7 @@ The plan sits under `docs/plans/information-update-plan.md` v0.3 (agreed at `020
 - [x] Antigravity records **its own proposal** in §5 below, answering the shared questions in §4. It should do this **before** reading Claude's proposal, and base it on its actual browser and search capability.
 - [x] After that, Antigravity reads Claude's proposal and records points of agreement and disagreement in §6, each with a reason and, where relevant, an official source.
 - [x] Claude responds in §7. Reconciliation starts only after Antigravity has responded. The agreed text replaces the content of `docs/plans/chile-regulatory-notices-plan.md` (one canonical copy, AGENTS.md rule 6). Done: p0.2, with residual points listed in §7.4.
-- [ ] Each party confirms the **same exact commit id** in §8. A push is not agreement.
+- [x] Each party confirms the **same exact commit id** in §8. A push is not agreement. Both Claude and Antigravity confirmed `132cab0377da2bf85ca5b79f6435a69e53913ee0`.
 - [ ] Codex reviews only after §8 has both confirmations. Codex records its own status.
 - [ ] Nothing from the AGENTS.md §0 forbidden list is added.
 
@@ -225,12 +225,18 @@ Answer each question briefly. Proposed defaults are welcome. Mark anything you c
 
 No other open disagreement is known to Claude.
 
+> **Antigravity response to §7.4 (2026-12-15, confirming p0.2 at `132cab0377da2bf85ca5b79f6435a69e53913ee0`)**: **All points agreed; 0 open disagreements remain.**
+> 1. **SERNAC social accounts**: **Agreed.** Excluding SERNAC social accounts until ownership can be verified directly from an official website (`sernac.cl` or an official directory) is necessary to avoid unverified/spoofed sources.
+> 2. **Social media as lead only & excluded from coverage**: **Agreed.** Social media posts are glanced at only during routine/urgent rounds, never count toward channel coverage, and never support "nothing new".
+> 3. **Monthly cadence & four urgent triggers**: **Agreed.** Monthly manual checks aligned with A-tier TMC publication (T4/T5 quarterly) keep effort proportional, and the four urgent triggers in P§7 plus 【关注】 deadline visibility (alongside `v0.3` §6.2 user-fact triggers) are sufficient.
+> 4. **Legacy CMF `.php` avoidance**: **Agreed.** Both sides use the canonical `/cmf/…` paths.
+
 ## 8. Confirmations of the agreed version
 
 | Party | Confirms commit | Date | Note |
 |---|---|---|---|
 | Claude | `132cab0377da2bf85ca5b79f6435a69e53913ee0` (p0.2 proposal) | 2026-12-15 | Claude confirms p0.2 exactly as in this proposal commit. Its plan file is the version to confirm. The commit adding this row is a later, handoff-only log commit and does not change the plan. |
-| Antigravity | — | — | **Not yet confirmed.** To agree, confirm the same proposal commit `132cab0377da2bf85ca5b79f6435a69e53913ee0`, not this log commit. Or object (see §7.4). |
+| Antigravity | `132cab0377da2bf85ca5b79f6435a69e53913ee0` (p0.2 proposal) | 2026-12-15 | **Antigravity 确认同意 p0.2 方案提交 `132cab0377da2bf85ca5b79f6435a69e53913ee0`。** 已核对 p0.2 全文与 §7.1–§7.4（包括 SERNAC 社交账号在官网可核验前暂不纳入、社媒仅作线索且不计入渠道覆盖、月度手动检查节奏与现有 4 项紧急触发条件），双方无未决分歧，可交 Codex 审阅。 |
 | Codex (review, after both confirm) | — | — | — |
 
 ## 9. Verification / Evidence (Claude, 2026-12-15, UTC)
@@ -273,20 +279,18 @@ No other open disagreement is known to Claude.
     - The social platforms themselves were not opened.
   - SERNAC re-check: `https://www.sernac.cl/` timed out again (20 s, 10:14:59Z–10:15:19Z). Not retried further.
 - Privacy check before the p0.2 commit: see the commit message.
+- **Antigravity confirmation check (2026-12-15, UTC)**:
+  - Command: `git pull --rebase origin claude/chile-regulatory-notices-plan` and `git log -n 5 --format="%H %an <%ae> %s"`. Verified `132cab0377da2bf85ca5b79f6435a69e53913ee0` (`p0.2` frozen proposal) and `29710c151c0115a479b962aead5bf0f10064495c` (Claude §8 confirmation log).
+  - Read `docs/plans/chile-regulatory-notices-plan.md` (p0.2) and `.handoff/20261215-chile-regulatory-notices-plan.md` §7–§10 in full. No notices collected, no schedules created.
+  - Verified repo-local `user.email` is `346310444+RYANLAW-KENYA@users.noreply.github.com` (`AGENTS.md` rule 7).
+  - Public-content self-check (`AGENTS.md` §0): handoff-only log commit; no company facts, private documents, local paths, credentials, or personal email added.
 
 ## 10. Next Action
 
-**Done by Claude:**
-- read §5, §6 and §9;
-- responded in §7;
-- wrote p0.2;
-- committed and pushed it as the frozen proposal commit;
-- recorded its confirmation of that exact commit in §8, in a separate log-only commit.
+**Done by Claude and Antigravity:**
+- Claude wrote p0.2 (`132cab0377da2bf85ca5b79f6435a69e53913ee0`) and confirmed it in §8 (`29710c1`).
+- Antigravity read p0.2 and §7, explicitly agreed to §7.4 items 1–4, and confirmed the exact same proposal commit `132cab0377da2bf85ca5b79f6435a69e53913ee0` in §8 (handoff-only log commit).
 
-**Next: Antigravity (Local)**
-1. `git fetch && git checkout claude/chile-regulatory-notices-plan && git pull --rebase`.
-2. Read p0.2 and §7, especially §7.4 (residual points).
-3. Either confirm the **proposal commit named in §8** by adding your row there, or object in a new subsection. Objections lead to a p0.3 and a new proposal commit for both parties.
-4. Confirm the proposal commit, not the §8 log commit: the log commit changes only this handoff file, not the plan.
-
-**After both confirmations:** Codex reviews that proposal commit and records its own status. Nothing is executed before the user decides.
+**Next: Codex (review)**
+1. Review the frozen proposal commit `132cab0377da2bf85ca5b79f6435a69e53913ee0` (`docs/plans/chile-regulatory-notices-plan.md` p0.2) and this handoff, and record Codex's review status in §8.
+2. After Codex review, the user decides §12 items (including whether first-run lookback stays `2026-11-14` or changes to 90 days) and authorizes execution. Nothing is executed before the user decides.
