@@ -51,14 +51,22 @@ This is a channel trial under the existing division of work. If Antigravity auth
 ## Response
 
 - **Reviewer**: `Antigravity (Local)`
-- **Review input commit**: `439f8ae` (against plan `docs/plans/chile-regulatory-notices-plan.md` @ `132cab0`, p0.2)
+- **Review input commit**: `439f8ae` (initial Q2–Q4) and `b363284` (Q1 supplement) against plan `docs/plans/chile-regulatory-notices-plan.md` @ `132cab0` (p0.2)
 - **Boundary**: Plan `p0.2` unchanged; no scheduled runs; substantive readings, item counts, and Q4 discovery inventory are relayed privately to the user/Codex outside this public file.
 
 ### Review scope, sources checked, review types, and limitations
 
 1. **Q1 — CMF NCG N°585, NCG N°576, NCG N°540 (`ncg_585_2026.pdf`, `ncg_576_2026.pdf`, `ncg_540_2025.pdf`)**
-   - **Review type**: `cannot verify / original not re-read` (local PowerShell download command was denied permission on this run, and no prior author summary was included in this handoff for logic-consistency review).
-   - **Status**: Open / pending re-fetch if user re-authorizes reading those three PDFs.
+   - **Review type**: `full primary-text re-read` (completed via normal `browser` session on `2026-12-15T15:12Z`, updating prior `cannot verify` status under `b363284`).
+   - **Sources checked & `public_sha256`**:
+     - `https://www.cmfchile.cl/normativa/ncg_585_2026.pdf` (checked `2026-12-15T15:12:37Z`, HTTP 200, 2 pp.; `public_sha256`: `0e2db397aa2618ef0c811d7c01fd9abe4829877329d0bc704fb54751c5fffedd`)
+     - `https://www.cmfchile.cl/normativa/ncg_576_2026.pdf` (checked `2026-12-15T15:12:48Z`, HTTP 200, 22 pp.; `public_sha256`: `af7a7e1a9cb52c01f6b4eb34fa1f651787b5bd4fe7a7e06b0a3b6b4d7363dc73`)
+     - `https://www.cmfchile.cl/normativa/ncg_540_2025.pdf` (checked `2026-12-15T15:12:52Z`, HTTP 200, 23 pp.; `public_sha256`: `2fef66b8faed0c286c3f49d1a1fc05da5bb61e015a1618346c7c723dd08f0206`)
+   - **Pinpoints checked**:
+     - `ncg_540_2025.pdf`: §3.1 literal `e` and paragraphs 2–3 following literal `f` (p. 4, modified by Res. N°8060 of 12-08-2025); p. 5 para. 2; §Implementación de la normativa para. 3 (p. 23).
+     - `ncg_576_2026.pdf`: introductory para. 2 (p. 1); §I.viii) and §I.x) (pp. 2–3); §I.xxxii) numerals 7.2, 7.3, 7.4, 7.8, 7.9 (pp. 7–11); §I.lvi) (p. 15); §II Anexo Técnico REDEC API2 & API3 (pp. 16–17); §III RDC01/02/30/31 (pp. 18–20); §IV Vigencia (pp. 21–22).
+     - `ncg_585_2026.pdf`: preamble, items `i)`, `ii)`, `iii)` (p. 1); Vigencia sentence and signature block (p. 2).
+   - **Status**: `COMPLETED` (PDFs kept locally in sandbox only, not committed; substantive Q1.1–Q1.3 answers relayed privately to User/Codex).
 
 2. **Q2 — Ley N° 21.855 and Ley N° 21.719**
    - **Checked source**: `https://www.bcn.cl/leychile/navegar?idLey=21719` (normal `browser` subagent, `2026-12-15T14:30:29Z`).
