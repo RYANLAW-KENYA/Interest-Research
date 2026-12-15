@@ -229,8 +229,8 @@ No other open disagreement is known to Claude.
 
 | Party | Confirms commit | Date | Note |
 |---|---|---|---|
-| Claude | — | — | Not yet. p0.1 is a proposal, not an agreed version |
-| Antigravity | — | — | — |
+| Claude | `132cab0377da2bf85ca5b79f6435a69e53913ee0` (p0.2 proposal) | 2026-12-15 | Claude confirms p0.2 exactly as in this proposal commit. Its plan file is the version to confirm. The commit adding this row is a later, handoff-only log commit and does not change the plan. |
+| Antigravity | — | — | **Not yet confirmed.** To agree, confirm the same proposal commit `132cab0377da2bf85ca5b79f6435a69e53913ee0`, not this log commit. Or object (see §7.4). |
 | Codex (review, after both confirm) | — | — | — |
 
 ## 9. Verification / Evidence (Claude, 2026-12-15, UTC)
