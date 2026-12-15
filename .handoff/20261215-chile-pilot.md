@@ -41,7 +41,7 @@ The user started a single-country pilot for Chile on 2026-12-15, under the agree
 
 - `curl` CMF advance copy `CL-S-0005` at 08:52:46Z: HTTP 200, `application/pdf`, 2 pages; sha256 as recorded in `sources/CL.jsonl`.
 - `curl` CMF notice `CL-S-0006` page and PDF at about 08:53Z: HTTP 200.
-- Gazette edition page for 15-12-2026 (`CL-S-0007`), several checks from 08:53:19Z (05:53 Santiago time): HTTP 200, with the text "No existen publicaciones en esta edición en la fecha seleccionada". The sumario and impreso PDFs for the expected edition number returned 404. The 14-12-2026 edition page showed its edition number normally. **Result at hand-off time: gazette entry not yet seen; see §9 for later checks.**
+- Gazette edition page for 15-12-2026 (`CL-S-0007`), several checks from 08:53:19Z (05:53 Santiago time): HTTP 200, with the text "No existen publicaciones en esta edición en la fecha seleccionada". The sumario and impreso PDFs for the expected edition number returned 404. The 14-12-2026 edition page showed its edition number normally. **See §9 for the subsequent publication verification.**
 - LeyChile JSON for Ley 18.010 (`CL-S-0001`) at 08:54:53Z: HTTP 200; latest version from 2025-06-04. LeyChile XML for the same law: HTTP 401.
 - LeyChile JSON for Ley 19.496 (`CL-S-0002`): HTTP 502 at 08:54Z, HTTP 200 at 08:57:39Z.
 - CMF regulation listing for NCG 484 (`CL-S-0003`) at 08:54:53Z: HTTP 200.
@@ -69,4 +69,4 @@ _Empty. Claude has not recorded, and does not claim, any Antigravity or Codex re
 
 ## 9. Later checks by Claude (appended before relay)
 
-_None yet._
+Claude found the certificate in Diario Oficial No. 44.624, Normas Generales, dated 2026-12-15, CVE 2918444. The index was read at 09:08:21Z and the PDF was obtained at 09:08:35Z. Codex checked the saved document hash against the evidence manifest and updated CL-S-0007 with the direct public PDF and pinpoints. Antigravity can use that URL to verify the entry and read the certificate independently.
