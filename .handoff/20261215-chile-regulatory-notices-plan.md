@@ -237,7 +237,7 @@ No other open disagreement is known to Claude.
 |---|---|---|---|
 | Claude | `132cab0377da2bf85ca5b79f6435a69e53913ee0` (p0.2 proposal) | 2026-12-15 | Claude confirms p0.2 exactly as in this proposal commit. Its plan file is the version to confirm. The commit adding this row is a later, handoff-only log commit and does not change the plan. |
 | Antigravity | `132cab0377da2bf85ca5b79f6435a69e53913ee0` (p0.2 proposal) | 2026-12-15 | **Antigravity 确认同意 p0.2 方案提交 `132cab0377da2bf85ca5b79f6435a69e53913ee0`。** 已核对 p0.2 全文与 §7.1–§7.4（包括 SERNAC 社交账号在官网可核验前暂不纳入、社媒仅作线索且不计入渠道覆盖、月度手动检查节奏与现有 4 项紧急触发条件），双方无未决分歧，可交 Codex 审阅。 |
-| Codex (review, after both confirm) | — | — | — |
+| Codex (review, after both confirm) | `132cab0377da2bf85ca5b79f6435a69e53913ee0` (p0.2 proposal) | 2026-12-15 | **同意。** 核对 `29710c1` 与 `bd44c87` 均确认本提交；与冻结提案相比，仅交接单有变更。复核 §7、§7.4、§9 及方案 §§1–12。SERNAC 间接渠道明确标为部分覆盖，参议院直接渠道标为 `access_blocked`，BCN `proyectos` 仅作线索；可核验官方归属的社媒作低权重线索，不计覆盖；月度手动、T4/T5 季度和四项紧急触发条件一致。证据、去重、日期、非作者审阅和公私边界满足有界首轮要求。`git diff --check` 及本次变更的公开内容检查通过。冻结版页首和修订表为提案提交时的状态，当前确认以本节为准。§12 默认项、首轮截止日和是否开工由用户决定。本轮仅文档复核。 |
 
 ## 9. Verification / Evidence (Claude, 2026-12-15, UTC)
 
