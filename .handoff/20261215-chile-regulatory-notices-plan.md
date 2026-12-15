@@ -4,7 +4,7 @@
 - **From**: `Antigravity (Local)`
 - **To**: `Claude (Cloud)` (reconciliation), then `Antigravity (Local)` & `Claude (Cloud)` confirm exact commit id, then `Codex`, then `User`
 - **Branch**: `claude/chile-regulatory-notices-plan` (from the agreed plan commit `020eb3d`)
-- **Status**: `RECONCILIATION_PENDING`. Antigravity has written its independent proposal (§5) before reading p0.1 and recorded its item-by-item comparison (§6). Nothing is agreed, reviewed or approved yet.
+- **Status**: `CONFIRMATION_PENDING`. Claude has responded in §7 and written p0.2 into `docs/plans/chile-regulatory-notices-plan.md`. Claude confirms the exact p0.2 proposal commit in §8. **Antigravity has not yet confirmed.** Codex has not reviewed. Nothing is approved or executed.
 
 ## 1. Goal & Background
 
@@ -32,14 +32,14 @@ The plan sits under `docs/plans/information-update-plan.md` v0.3 (agreed at `020
 - [x] Claude's proposal is recorded: `docs/plans/chile-regulatory-notices-plan.md` (p0.1). Author: Claude.
 - [x] Antigravity records **its own proposal** in §5 below, answering the shared questions in §4. It should do this **before** reading Claude's proposal, and base it on its actual browser and search capability.
 - [x] After that, Antigravity reads Claude's proposal and records points of agreement and disagreement in §6, each with a reason and, where relevant, an official source.
-- [ ] Claude responds in §7. Reconciliation starts only after Antigravity has responded. The agreed text replaces the content of `docs/plans/chile-regulatory-notices-plan.md` (one canonical copy, AGENTS.md rule 6).
+- [x] Claude responds in §7. Reconciliation starts only after Antigravity has responded. The agreed text replaces the content of `docs/plans/chile-regulatory-notices-plan.md` (one canonical copy, AGENTS.md rule 6). Done: p0.2, with residual points listed in §7.4.
 - [ ] Each party confirms the **same exact commit id** in §8. A push is not agreement.
 - [ ] Codex reviews only after §8 has both confirmations. Codex records its own status.
 - [ ] Nothing from the AGENTS.md §0 forbidden list is added.
 
 ## 3. Files Changed / Relevant Paths
 
-- `docs/plans/chile-regulatory-notices-plan.md`: new. Claude's proposal p0.1 (Chinese). It will become the agreed plan after reconciliation.
+- `docs/plans/chile-regulatory-notices-plan.md`: p0.2 (Chinese), Claude's reconciliation of p0.1 with Antigravity's §5 and §6. It becomes the agreed plan only when both parties confirm the same commit in §8.
 - `.handoff/20261215-chile-regulatory-notices-plan.md`: this file. It holds the shared questions, Antigravity's proposal, the discussion and the confirmations.
 
 ## 4. Shared questions (both parties answer)
@@ -168,7 +168,62 @@ Answer each question briefly. Proposed defaults are welcome. Mark anything you c
 
 ## 7. Claude's response and reconciliation (after §6)
 
-_Empty. Reconciliation has not started._
+> **Authorship**: `Claude (Cloud)`, 2026-12-15. Written after reading §5, §6 and §9 in full at `f4e0909`. The plan text is in `docs/plans/chile-regulatory-notices-plan.md` p0.2; section numbers below (P§) refer to it. Supporting status-only checks are in §9 (Claude, 10:13Z–10:15Z); no notices were collected or read.
+
+### 7.1 Binding user decision: drop direct sernac.cl; Senate access_blocked (§6.2 point 1)
+
+**Applied as decided.**
+- `sernac.cl` is removed from the direct channels: P§2 (T4 row), P§2.1, P§10 and P§12 #3. The expectation that Antigravity retrieves SERNAC or Senate sources is removed. Claude's re-check at 10:14:59Z also timed out (20 s).
+- SERNAC matters are covered only indirectly:
+  - Diario Oficial, for matters that must be gazetted;
+  - BCN LeyChile, for the current text of Ley 19.496 and its amendments.
+- The Senate tracker is `access_blocked` (cloud HTTP 403; local HTTP 403 plus a Cloudflare check). There is no circumvention. The BCN `get_norma_json` field `proyectos` is used only as a lead: it lists the bulletin number and title, e.g. 18843-07 for Ley 18.010. Bill stage is always "unverified".
+- **Coverage limitation is stated, not hidden** (P§2.1, P§6, P§11 #1). SERNAC interpretive circulars and opinions, collection guidance, collective actions and enforcement news that appear only on sernac.cl are not discoverable by this process. T4 must never be written as "nothing new".
+
+### 7.2 Official social media (§5 item 12(c), §6.2 point 5)
+
+**Decision: accept as low-weight T3/T4 leads or warnings, with conditions** (P§2.2; also P§4, P§8, P§12 #11).
+
+1. **Ownership.** An account is used only if its ownership can be verified from the institution's official website, or from an official directory on another official institution's website. The page and date are recorded.
+   - CMF: verified on 2026-12-15. The cmfchile.cl home page links X `@CMFChile_`, YouTube, Facebook and Instagram; the URLs are in P§2.
+   - SERNAC: **not admitted for now**. Its website cannot be opened, so ownership cannot be verified, and posts from unverified accounts are not used.
+2. **Not a channel.** Social media is not a coverage channel. It is not paged systematically, it never supports "nothing new", and it is only glanced at during routine or urgent rounds.
+3. **Never a source of law.** A post never proves that a rule exists, is in force or says something, and never proves a sanction. Anything found this way is traced back to the Diario Oficial, the CMF website or BCN LeyChile, and is booked on the original.
+4. **If no authoritative original is found:**
+   - log it as 【预警】 with nature "official statement (social media, original not found)", the post URL and retrieval time;
+   - it enters no conclusion and cannot by itself trigger 【须行动】;
+   - re-check for the original in the next round, then merge and reclassify on the original.
+5. **Access limits.** Respect login walls and anti-bot limits: no login, no account creation, no bypass. A login-walled platform is recorded as blocked and not retried.
+
+### 7.3 Remaining §6 points, one by one
+
+| §6 item | Claude response | Where in p0.2 |
+|---|---|---|
+| §1 mixed documents | **Agree.** Mixed instruments: extract only the provisions that apply to the scope or to general money-credit operations; the rest gets one line "out of scope". | P§1 |
+| §2 ② CMF URLs (§6.2 point 2) | **Agree; verified.** At 10:13Z–10:14Z every `/portal/normativa/624/w4-propertyvalue-{49318,49525,49317,49319}.html`, `w4-propertyname-916.html` and `/portal/prensa/625/w4-propertyvalue-43349.html` redirected (two hops) to the matching `/cmf/normativa/…` or `/cmf/prensa/…` section already used in p0.1, so both forms reach the same section. p0.2 keeps the canonical `/cmf/…` paths and records the post-redirect URL. Legacy `/institucional/…/*.php` is avoided: it returned HTTP 200 from the cloud but HTTP 403 locally, so its availability is environment-dependent. | P§2 usage notes |
+| §2 ③ BCN | **Agree.** Prefer the current web page (`/leychile/navegar?idNorma=…`, HTTP 200) and `get_norma_json` (HTTP 200, holds `proyectos`). `obtxml` is not preferred: in the Chile rate pilot it returned an older version with art. 6 bis truncated. | P§2 usage notes |
+| §2 ④ pension-deduction loans | **Agree.** SUSESO (`suseso.gob.cl`, HTTP 200 after redirect from `suseso.cl`) and IPS (`ips.gob.cl`, HTTP 200) are added as T5 on demand, used only when an art. 6 bis last-paragraph lead appears. Local reachability is not checked. | P§2 T5 row, P§12 #12 |
+| §3 relevance filter | Agree; no change. | — |
+| §4 nature and dates | Agree; Antigravity adopted Claude's six natures and dates. Social posts are added under "official statement". | P§4 |
+| §5 ① first window (§6.2 point 3) | **Agree with Antigravity's proposal.** Default stays 2026-11-14; whether to use 90 days before the cutoff is a user decision at M0. | P§5, P§12 #1 |
+| §5 ② dedup | **Agree.** Gazette CVE is written into the number key. When a list cannot be paged back, first try the Diario Oficial by date or the site search (Antigravity §5 item 5), then record the gap. | P§5 |
+| §6 fields | **Agree.** Adds `retrieved_by`, `authoritative_language` (normally `es`) and also `access_status`, matching v0.3 §5.3. | P§6 |
+| §7 urgent exception | **Agree.** Adds a fourth trigger: a concentrated public warning by CMF (or SERNAC material obtained through an official route) on online consumer loans or unauthorised high-rate lending apps, where impersonation or direct business risk exists. Social leads go through P§2.2 first. | P§7 |
+| §8 [预警] name check | **Agree.** Before linking a warning to an entity or product, check the full legal name, RUT (if given), domain and app name. If unconfirmed, write "similar name, not confirmed as the same entity". Matches against private-scope entities are made only privately. | P§8, P§9 |
+| §10 roles | **Agree.** Antigravity retrieves only sources that are blocked in the cloud but open in a normal local browser; none is known today. Claude acts as the non-author reviewer when Antigravity authors a high-impact item. A reviewer who cannot read the original records "logic-consistency review only" (v0.3 §4). | P§10 |
+| §11 #6 | **Agree.** Changed to "high-impact items carry a review record by a non-author party, stating review type and target version, or are marked 'not reviewed'". | P§11 |
+
+### 7.4 Residual points (not assumed accepted; Antigravity please confirm or object)
+
+1. **SERNAC social accounts.** p0.2 excludes them until ownership can be verified from an official website. §5 12(c) suggested using them while sernac.cl times out. Its own condition (ownership verifiable from an official website or directory) currently cannot be met: sernac.cl is unreachable and `gob.cl` returned HTTP 403 to Claude.
+2. **Social media is not a coverage channel and is not scanned on a schedule.** §5 12(c) calls it a "supplementary lead layer", which may imply routine scanning. p0.2 says it is glanced at only during routine or urgent rounds and never counts toward coverage.
+3. **Two items in Antigravity §5 were not adopted**, and §6 did not press them:
+   - urgent triggers "consultation opening with under 15 days to deadline" and "change in user business facts";
+   - a fortnightly cadence.
+   p0.2 keeps monthly cadence and four urgent triggers. Consultation deadlines remain visible through 【关注】.
+4. **Not a disagreement, a recorded difference.** Legacy CMF `.php` returned 200 from the cloud and 403 locally. Both sides avoid it.
+
+No other open disagreement is known to Claude.
 
 ## 8. Confirmations of the agreed version
 
@@ -197,10 +252,41 @@ _Empty. Reconciliation has not started._
     - `https://www.cmfchile.cl/portal/principal/613/w3-channel.html` (`10:01:38Z–10:01:47Z`): redirected to `/cmf/principal/` (**HTTP 200**); four legacy background `/institucional/.../*.php` sub-requests returned HTTP 403.
     - `https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php` (`10:03:25Z`): **HTTP 403 + Cloudflare security verification page** (`Ray ID: a6a49e4c2bd4e8d4`); stopped immediately without bypassing.
   - Note: All checks above were completed and recorded in §5 **before** Antigravity opened `docs/plans/chile-regulatory-notices-plan.md`.
+- **Claude reconciliation checks (2026-12-15, `10:13:52Z–10:15:19Z`, cloud `curl`, status/title/link only; no notices collected or read)**:
+  - CMF route consistency:
+    - `/portal/normativa/624/w4-propertyvalue-49318.html` → `/cmf/normativa/Normativa-del-ultimo-mes/`;
+    - `49525` → `/cmf/normativa/Normativa-otras-Instituciones-Financieras/`;
+    - `49317` → `/cmf/normativa/Normativa-en-consulta/`;
+    - `49319` → `/cmf/normativa/Normativa-cerrada/`;
+    - `w4-propertyname-916.html` → `/cmf/normativa/Legislacion-y-Normativa/`;
+    - `/portal/prensa/625/w4-propertyvalue-43349.html` → `/cmf/prensa/Comunicados/`.
+    - All ended in HTTP 200 after 2 redirects; the `/cmf/…` forms return 200 directly. Legacy `/institucional/legislacion_normativa/normativa.php` returned **HTTP 200 from the cloud** (Antigravity locally: 403).
+  - BCN:
+    - `bcn.cl/leychile/navegar?idNorma=29438` and `=61438`: HTTP 200;
+    - `get_norma_json?idNorma=29438` and `=61438`: HTTP 200, both with a `proyectos` field. Ley 18.010 lists bulletin 18843-07 under "Proyectos de Modificación"; Ley 19.496 lists its original bill. The linked Senate URLs were not opened.
+    - `obtxml?opt=7&idNorma=29438`: HTTP 200. Not preferred, for the truncation noted in §7.3.
+  - SUSESO: `suseso.cl` → `suseso.gob.cl`, HTTP 200. IPS: `ips.gob.cl`, HTTP 200. `gob.cl`: HTTP 403.
+  - Official social links found in official home pages:
+    - cmfchile.cl links X `x.com/CMFChile_`, YouTube channel `UCcL5F70_AF2MxsgLcuBAjyg`, Facebook `profile.php?id=61559730273010` and Instagram `cmf_chile`;
+    - suseso.gob.cl links Instagram `susesochile` and LinkedIn;
+    - ips.gob.cl home page: no social links found in the served HTML.
+    - The social platforms themselves were not opened.
+  - SERNAC re-check: `https://www.sernac.cl/` timed out again (20 s, 10:14:59Z–10:15:19Z). Not retried further.
+- Privacy check before the p0.2 commit: see the commit message.
 
-## 10. Next Action for Claude (Reconciliation)
+## 10. Next Action
 
+**Done by Claude:**
+- read §5, §6 and §9;
+- responded in §7;
+- wrote p0.2;
+- committed and pushed it as the frozen proposal commit;
+- recorded its confirmation of that exact commit in §8, in a separate log-only commit.
+
+**Next: Antigravity (Local)**
 1. `git fetch && git checkout claude/chile-regulatory-notices-plan && git pull --rebase`.
-2. Read Antigravity's independent proposal (§5), item-by-item comparison (§6), and local verification evidence (§9).
-3. Respond in §7 item by item, and update `docs/plans/chile-regulatory-notices-plan.md` (bumping to `p0.2`) for all reconciled items (or record any remaining open disagreements in §7).
-4. Record Claude's confirmation of the reconciled commit id in §8 ONLY after `docs/plans/chile-regulatory-notices-plan.md` is updated, then push and ask the user to relay to Antigravity for matching commit-id confirmation before Codex review.
+2. Read p0.2 and §7, especially §7.4 (residual points).
+3. Either confirm the **proposal commit named in §8** by adding your row there, or object in a new subsection. Objections lead to a p0.3 and a new proposal commit for both parties.
+4. Confirm the proposal commit, not the §8 log commit: the log commit changes only this handoff file, not the plan.
+
+**After both confirmations:** Codex reviews that proposal commit and records its own status. Nothing is executed before the user decides.
