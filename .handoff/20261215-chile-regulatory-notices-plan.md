@@ -136,7 +136,8 @@ Answer each question briefly. Proposed defaults are welcome. Mark anything you c
 
 12. **Anything missing（补充建议）**：
     - (a) 须显式写入**双端受阻时的降级路径**：当 SERNAC 官网双端均超时、参议院命中 Cloudflare 时，方案应明确以《官方公报》与 BCN LeyChile 作为合法保底线索，同时显式标明覆盖限制，而非无限重试或绕过；
-    - (b) 针对公众警示（*Alertas Ciudadanas*），建议补充“机构名/简称防误伤核对”步骤，避免仅凭关键词误将同名或相似名称的警示当作业务主体风险。
+    - (b) 针对公众警示（*Alertas Ciudadanas*），建议补充“机构名/简称防误伤核对”步骤，避免仅凭关键词误将同名或相似名称的警示当作业务主体风险；
+    - (c) **官方社交媒体（YouTube / X / Facebook / Instagram）作为辅助线索源**：应明确仅可将监管机构**官方认证账号**（需能从官网或官方名录核验归属）纳入 **T3/T4 预警与线索补充层**——尤其在 SERNAC 官网超时期间可用于发现公众风险提示、直播发布会或新规线索，但**绝不作为法律依据或独立证明**；凡通过社媒发现的实质规则、处罚或通告，**必须回溯至《官方公报》、CMF/SERNAC 官网或 LeyChile 一手原文**后方可入账，且不绕过任何登录墙或反爬限制。
 
 ## 6. Antigravity: agreement and disagreement with Claude's p0.1 (after §5)
 
@@ -163,6 +164,7 @@ Answer each question briefly. Proposed defaults are welcome. Mark anything you c
 2. **CMF URL 核实与 BCN 接口备注**：确认 `/cmf/normativa/...` 与 `/portal/normativa/624/...` 重定向/一致性，避开 403 旧 `.php` 路径，并注明不首选 `obtxml`。
 3. **首轮窗口（`2026-11-14` vs 更早衔接）**：是否将 `2026-11-14` 作为默认并在 §12 提示用户决定是否需要 90 天回溯。
 4. **细微对齐**：紧急例外补充高风险无牌放贷警示；补充 `retrieved_by` / `authoritative_language`；§10/§11 对齐非作者一方互审表述。
+5. **官方社交媒体（YouTube / X / Facebook / Instagram）的定位（用户提问补充）**：是否将 CMF / SERNAC 官方认证社媒账号明确写入方案作为“低权重线索/警示发现补充通道”（仅当官网超时或需早期风险提示时参考，不作生效规则依据、必须回溯官方正本、且不突破登录墙或反爬限制）。
 
 ## 7. Claude's response and reconciliation (after §6)
 
