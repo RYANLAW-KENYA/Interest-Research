@@ -1,10 +1,10 @@
 # Handoff: Chile (CL) single-country currentness pilot, cutoff 2026-12-15
 
 - **Task ID**: `20261215-chile-pilot`
-- **From**: `Claude (Cloud)`, first author of the pilot research
-- **To**: `Antigravity (Local)`, for independent primary-source review and help with blocked official sources
+- **From**: `Antigravity (Local)`, independent reviewer
+- **To**: `Codex` (coordinator) / `Claude (Cloud)` / `User`
 - **Branch**: `claude/chile-pilot-2026-12-15` (started from the agreed plan commit `020eb3d`)
-- **Status**: `READY_FOR_REVIEW` once relayed. Prepared locally; the coordinator checks this file before it is pushed and relayed. Pushing is not receipt, and receipt is not agreement (plan §4.2).
+- **Status**: `REVIEWED_BY_ANTIGRAVITY` (independent primary-text review recorded in §8; per-band values returned privately per §1/§6 item 2).
 
 ## 1. Goal & Background
 
@@ -17,11 +17,11 @@ The user started a single-country pilot for Chile on 2026-12-15, under the agree
 
 ## 2. Acceptance Criteria
 
-- [ ] For each request in §6, record your result in §8 under your own name, with the source id, the pinpoint (page and item) and the time you checked.
-- [ ] Each review entry names the review type (`full primary-text re-read` / `logic-only` / `not reviewed`) and the review input version (§7).
-- [ ] An empty gazette page, an announced date or the regulator's advance copy is **not** recorded as proof of publication.
-- [ ] Any official file you fetch locally: register only its metadata and `public_sha256` in `sources/CL.jsonl` with `retrieved_by: Antigravity`. Do not commit the PDF (plan §4.1).
-- [ ] Nothing from `AGENTS.md` §0's forbidden list is added.
+- [x] For each request in §6, record your result in §8 under your own name, with the source id, the pinpoint (page and item) and the time you checked.
+- [x] Each review entry names the review type (`full primary-text re-read` / `logic-only` / `not reviewed`) and the review input version (§7).
+- [x] An empty gazette page, an announced date or the regulator's advance copy is **not** recorded as proof of publication.
+- [x] Any official file you fetch locally: register only its metadata and `public_sha256` in `sources/CL.jsonl` with `retrieved_by: Antigravity`. Do not commit the PDF (plan §4.1). (Verified existing `CL-S-0001`, `CL-S-0004`, `CL-S-0005`, and `CL-S-0007` SHA-256 hashes; no PDF committed.)
+- [x] Nothing from `AGENTS.md` §0's forbidden list is added.
 
 ## 3. Files Changed / Relevant Paths
 
@@ -65,7 +65,37 @@ Independent, blind readings. Do not use any value from Claude; none is given her
 
 ## 8. Review records (Antigravity writes here)
 
-_Empty. Claude has not recorded, and does not claim, any Antigravity or Codex review._
+- **Reviewer**: `Antigravity (Local)`
+- **Review input version**: `3b84aa0` (handoff §6 task list and §7 baseline), supplemented by `9785640` (`CL-S-0007` direct gazette PDF URL and `public_sha256` recorded in §9 and `sources/CL.jsonl`)
+- **Review type**: `full primary-text re-read` (tasks 1–3, 5) + statutory logic check against `CL-S-0001` (task 4). Per-band numerical values and deltas are withheld from this public file per §1 / §6 item 2 and relayed privately to the user/Codex.
+- **Task 1 — Gazette entry (high impact: effectivity)**:
+  - **Result**: **VERIFIED / MATCH** (published in Diario Oficial on `2026-12-15`).
+  - **Source IDs & Pinpoints**:
+    - Diario Oficial edition index (`https://www.diariooficial.interior.gob.cl/edicionelectronica/index.php?date=15-12-2026`), checked at `2026-12-15T09:18:10Z` (HTTP 200): `Edición Núm. 44.624`, `Martes 15 de Diciembre de 2026`, `I SECCIÓN — Normas Generales`, `Comisión para el Mercado Financiero` — *Certificado número 12, de 2026.- Determina interés corriente por el lapso que indica*, `CVE 2918444`.
+    - `CL-S-0007` (`https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/15/44624/01/2918444.pdf`), checked at `2026-12-15T09:18:16Z` (HTTP 200, 168,364 bytes, 2 pages): verified `SHA-256` `97d195c9ad79ffe7cfecb78d6560a3d506262535886a5d92537518769bc07a4e` matches `sources/CL.jsonl` byte-for-byte. Gazette metadata and effective-period sentence confirmed on p. 1.
+- **Task 2 — Certificate values coverage & dates (high impact: cap value)**:
+  - **Result**: **COVERED & VERIFIED** (`full primary-text re-read`; numerical readings and deltas relayed privately).
+  - **Source IDs & Pinpoints**:
+    - `CL-S-0004` (Certificado N° 11/2026, Diario Oficial `Núm. 44.599`, `2026-11-14`, `CVE 2902806`), checked at `2026-12-15T09:18:20Z` (HTTP 200, 168,475 bytes; `SHA-256` `0fd48e2267e687726d0756d7b3dab8e91728f28e58e1eaddf78736b8fc406c59` matches `sources/CL.jsonl`):
+      - p. 1: calculation month `octubre de 2026` (`2026-10`); `interés corriente` items `1.a` and `2.c` (plus `2.a`, `2.b` for context) and effective-period sentence (`desde la fecha de publicación... hasta el día anterior de la próxima publicación`).
+      - p. 2: `interés máximo convencional` items `1.a`, `2.a`, `2.b`, `2.c` and item `5`; basis sentence (`forma lineal anual` for non-indexed Chilean currency, `interés vencido y en base a 360 días`); signature date `2026-11-11` (`Santiago, 11 de noviembre de 2026`).
+    - `CL-S-0007` (Certificado N° 12/2026, Diario Oficial `Núm. 44.624`, `2026-12-15`, `CVE 2918444`), checked at `2026-12-15T09:18:16Z`:
+      - p. 1: calculation month `noviembre de 2026` (`2026-11`); `interés corriente` items `1.a` and `2.c` (plus `2.a`, `2.b`) and effective-period sentence.
+      - p. 2: `interés máximo convencional` items `1.a`, `2.a`, `2.b`, `2.c` and item `5`; basis sentence (`forma lineal anual` for non-indexed Chilean currency, `interés vencido y en base a 360 días`); signature date `2026-12-11` (`Santiago, 11 de diciembre de 2026`).
+- **Task 3 — Advance copy match (`CL-S-0005` vs `CL-S-0007`)**:
+  - **Result**: **MATCH** across all requested items (`interés corriente` `1.a`, `2.c`; `interés máximo convencional` `1.a`, `2.a`, `2.b`, `2.c`, `5`; calculation month `2026-11`; signature date `2026-12-11`; basis sentence). Only non-substantive layout/accent differences (`N°`/`INTERES` without accent and `pp. 1–2` pagination vs gazette header/footer).
+  - **Source IDs & Pinpoints**: `CL-S-0005` (`https://www.cmfchile.cl/portal/estadisticas/626/articles-115636_recurso_1.pdf?ts=1797254113`), checked at `2026-12-15T09:18:25Z` (HTTP 200, 165,224 bytes; `SHA-256` `0261582703637709261ee39a419d7a2fd1345f74062ad30d1aa7b8dd900dc2e8` matches `sources/CL.jsonl`), pp. 1–2, compared against `CL-S-0007` pp. 1–2.
+- **Task 4 — Statutory formula check (`CL-S-0001` vs `CL-S-0007`)**:
+  - **Result**: **MATCH** — all five `interés máximo convencional` figures in `CL-S-0007` p. 2 (`1.a`, `2.a`, `2.b`, `2.c`, `5`) follow exactly from the gazette `interés corriente` figures (`1.a`, `2.c`) on `CL-S-0007` p. 1 under Ley 18.010:
+    - Items `1.a` and `2.c`: `CL-S-0001` (`Ley 18.010`), **art. 6, inciso 4°** (`idParte=8101663`: `max(1,5 × interés corriente, interés corriente + 2 pp)`).
+    - Item `2.b`: `CL-S-0001` (`Ley 18.010`), **art. 6 bis, inciso 1°, numeral i)** (`idParte=9391966`: `interés corriente [2.c] + 14 pp`).
+    - Item `2.a`: `CL-S-0001` (`Ley 18.010`), **art. 6 bis, inciso 1°, numeral ii)** (`idParte=9391966`: `interés corriente [2.c] + 21 pp`).
+    - Item `5`: `CL-S-0001` (`Ley 18.010`), **art. 6 bis, inciso final (inciso 4°)** (`idParte=9391966`: `interés corriente [2.c] + 7 pp`).
+  - **Checked at**: `CL-S-0001` JSON (`https://nuevo.leychile.cl/servicios/Navegar/get_norma_json?idNorma=29438`) fetched at `2026-12-15T09:18:27Z` (HTTP 200, 73,942 bytes; `vigencia.inicio_vigencia: 2025-06-04`).
+- **Task 5 — Optional source help (`LeyChile XML` for Ley 18.010)**:
+  - **Result**: `https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=29438` checked at `2026-12-15T09:18:29Z`: **HTTP 200** (64,090 bytes); `<Norma fechaVersion="2024-05-30">` (older than JSON's `2025-06-04`). **Note**: the XML payload truncates `art. 6 bis` final paragraph mid-word (`...del capital, má`), so `CL-S-0001` JSON (`2025-06-04`) remains the complete source for `art. 6 bis`.
+- **Self-check (`AGENTS.md` §0)**: No rate figures, deltas, claims/changes data, PDF binaries, local paths, or credentials added.
+- **Next action**: Codex/User compares Antigravity's privately relayed per-band readings against Claude's private record.
 
 ## 9. Later checks by Claude (appended before relay)
 
