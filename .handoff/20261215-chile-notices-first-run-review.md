@@ -50,4 +50,39 @@ This is a channel trial under the existing division of work. If Antigravity auth
 
 ## Response
 
-Record your authorship and review input commit, checked source and pinpoint, review type and access or coverage limitations in this handoff. Share item-level substantive readings and any change list privately. Keep the p0.2 plan unchanged. No scheduled runs.
+- **Reviewer**: `Antigravity (Local)`
+- **Review input commit**: `439f8ae` (against plan `docs/plans/chile-regulatory-notices-plan.md` @ `132cab0`, p0.2)
+- **Boundary**: Plan `p0.2` unchanged; no scheduled runs; substantive readings, item counts, and Q4 discovery inventory are relayed privately to the user/Codex outside this public file.
+
+### Review scope, sources checked, review types, and limitations
+
+1. **Q1 — CMF NCG N°585, NCG N°576, NCG N°540 (`ncg_585_2026.pdf`, `ncg_576_2026.pdf`, `ncg_540_2025.pdf`)**
+   - **Review type**: `cannot verify / original not re-read` (local PowerShell download command was denied permission on this run, and no prior author summary was included in this handoff for logic-consistency review).
+   - **Status**: Open / pending re-fetch if user re-authorizes reading those three PDFs.
+
+2. **Q2 — Ley N° 21.855 and Ley N° 21.719**
+   - **Checked source**: `https://www.bcn.cl/leychile/navegar?idLey=21719` (normal `browser` subagent, `2026-12-15T14:30:29Z`).
+     - **Pinpoints verified**: Header metadata (`Publicación: 13-DIC-2024`, `Última modificación: 23-NOV-2026 - Ley 21855`, `Entra en vigencia el 15-OCT-2027`); `Disposiciones Transitorias` — `Artículo primero transitorio` (with inline note `Ley 21855 Art. Único N° 2 D.O. 23.11.2026`) and `Artículo segundo transitorio`; `Versiones` tab (`CON VIGENCIA DIFERIDA POR FECHA`, `Desde: 15-OCT-2027`); `Modificada por` vinculaciones table (`Ley 21855 - Artículo único`, `23-NOV-2026`).
+   - **Not read**: `https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf` and prior (pre-21.855) version text of Ley 21.719 (`2907953.pdf` download command denied permission).
+   - **Review type**: Partial — **Q2.2** `full primary-text re-read` (via BCN consolidated text of `idLey=21719`); **Q2.1 & Q2.3** `cannot verify / original not re-read` (`2907953.pdf` and pre-21.855 wording not read).
+
+3. **Q3 — CMF communiqué 115534 & Alertas Ciudadanas**
+   - **Review type**: `full primary-text re-read` (normal `browser` subagent).
+   - **URL observation**: The percent-encoded URL in Q3 (`.../115534%3ACMF-...`) returned **HTTP 404** (`2026-12-15T14:28:12Z`). The live canonical URL uses an unencoded colon `:` (`https://www.cmfchile.cl/cmf/prensa/Comunicados/115534:CMF-alerta-y-denuncia-por-presuntos-delitos-de-estafa-usura-y-extorsion-a-14-entidades-que-ofrecen-creditos-en-internet-y-aplicaciones`, reached via `https://www.cmfchile.cl/portal/prensa/625/w4-article-115534.html` linked from `Alertas-ciudadanas/`).
+   - **Checked sources & pinpoints**:
+     - Canonical communiqué URL (`2026-12-15T14:30:03Z`): breadcrumb (`Prensa y Presentaciones > Comunicados`), header date and body dateline, body text on unregulated apps (`aplicaciones no reguladas...`) and advance-fee entities (`Imitadora de...`).
+     - `https://www.cmfchile.cl/cmf/principal/Atencion-Ciudadana/Alertas-ciudadanas/` (`2026-12-15T14:29:10Z`): `Fraudes` tab (`Créditos Fraudulentos` and `Aplicaciones (Apps) que ofrecen créditos`) vs `Advertencias` tab.
+   - **Scope note**: Public text alone cannot establish private-scope direct business risk (`PRIV-CL-SCOPE-01`); substantive classification and wording details are relayed privately.
+
+4. **Q4 — Bounded discovery trial: BCN LeyChile “Últimas publicadas” (window `2026-11-14` through `2026-12-15`, Santiago UTC-3)**
+   - **Original entry URL**: `https://www.bcn.cl/leychile/ultimas-publicadas` (checked `2026-12-15T14:25:21Z`, Santiago time `11:25:21 UTC-3`). **Result**: SPA shell loaded, rendered `¡Contenido no encontrado!` / `404 - Not Found`.
+   - **Equivalent official BCN routes discovered from `https://www.bcn.cl/leychile/` (`2026-12-15T14:25:28Z`)**:
+     1. `https://www.bcn.cl/leychile/consulta/portada_ulp` (linked from `Últimas leyes publicadas` → `"Ver más"`, checked `2026-12-15T14:25:48Z`, `11:25:48 UTC-3`):
+        - **Pagination & filters**: Single rendered 12-month list of `Ley` norms only; **no** pagination controls (`next` / `load more` / page numbers) and **no** date filters. List cards omit promulgation dates and truncate titles.
+        - **Date coverage observed**: Earliest `2025-12-17` through latest `2026-11-27` (12-month window of `Ley` norms). No `Ley` entries appear between `2026-11-28` and `2026-12-15`.
+     2. `Búsqueda avanzada` (`https://www.bcn.cl/leychile/consulta/listaresultadosavanzada?...`, checked `2026-12-15T14:27:45Z`, `11:27:45 UTC-3`):
+        - Sorted descending by `Fecha publicación` (`Ley` filter confirms latest `Ley` publication date is `2026-11-27`; unfiltered `Todas` sort shows non-`Ley` norms indexed up to `2026-12-15`).
+        - **UI limitation**: Direct text input on the Angular datepicker fields (`Publicación Desde`/`Hasta`) was ignored by the widget, requiring descending `Fecha publicación` sort instead of a date-range filter.
+   - **Private relay**: Complete discovery list (`idNorma`, dates, and titles within `2026-11-14`–`2026-12-15`) is sent privately to the user/Codex per §Q4.
+
+- **Public-repo self-check (`AGENTS.md` §0)**: No item-level substantive conclusions, counts, discovery inventory, private scope facts, PDF binaries, local paths, or personal email added.
