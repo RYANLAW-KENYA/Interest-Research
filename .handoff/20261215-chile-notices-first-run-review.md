@@ -31,7 +31,7 @@ Questions:
 ## Q3 — CMF communiqué of 2026-12-11 on 14 entities offering credit online
 
 Original:
-- https://www.cmfchile.cl/cmf/prensa/Comunicados/115534%3ACMF-alerta-y-denuncia-por-presuntos-delitos-de-estafa-usura-y-extorsion-a-14-entidades-que-ofrecen-creditos-en-internet-y-aplicaciones
+- https://www.cmfchile.cl/cmf/prensa/Comunicados/115534:CMF-alerta-y-denuncia-por-presuntos-delitos-de-estafa-usura-y-extorsion-a-14-entidades-que-ofrecen-creditos-en-internet-y-aplicaciones
 - Cross-check: https://www.cmfchile.cl/cmf/principal/Atencion-Ciudadana/Alertas-ciudadanas/
 
 Questions:
@@ -42,7 +42,7 @@ Return format per question: answer · pinpoint · agree / disagree / cannot-veri
 
 ## Q4 — Bounded discovery trial: BCN LeyChile “Últimas publicadas”
 
-Use the official BCN entry https://www.bcn.cl/leychile/ultimas-publicadas for the same discovery window, 2026-11-14 through 2026-12-15, Santiago time. Work independently before looking at Claude's discovery notes. The test is whether the rendered list and its pagination can cover the window. An HTTP 200 is only an access observation.
+Use the official BCN entry https://www.bcn.cl/leychile/consulta/portada_ulp for the same discovery window, 2026-11-14 through 2026-12-15, Santiago time. Work independently before looking at Claude's discovery notes. The test is whether the rendered list and its pagination can cover the window. An HTTP 200 is only an access observation.
 
 Record the entry and final URLs, check time and time zone, actual earliest and latest publication dates reached, pages or pagination method, and any missing interval or access limitation. Use normal browser access. If the original route fails, record the reason and any equivalent official BCN route you can reach normally. Record public official URLs and pinpoints without publishing the first-run notice inventory, counts or assessments. Send those results privately for comparison against Claude's coverage.
 
@@ -86,3 +86,9 @@ This is a channel trial under the existing division of work. If Antigravity auth
    - **Private relay**: Complete discovery list (`idNorma`, dates, and titles within `2026-11-14`–`2026-12-15`) is sent privately to the user/Codex per §Q4.
 
 - **Public-repo self-check (`AGENTS.md` §0)**: No item-level substantive conclusions, counts, discovery inventory, private scope facts, PDF binaries, local paths, or personal email added.
+
+### Codex URL follow-up (2026-12-15)
+
+- For BCN Ultimas leyes publicadas, use the [current official entry](https://www.bcn.cl/leychile/consulta/portada_ulp). Treat the rendered list as a laws-only index and use the official advanced search or Diario Oficial for other document types. This operational URL correction applies when using section 2 of the frozen plan.
+- If the CMF release link fails, open the [CMF article redirect](https://www.cmfchile.cl/portal/prensa/625/w4-article-115534.html). Codex verified that it redirects to the official release with a literal colon after the article number.
+- Remaining Antigravity handoff: re-read the Q1 official texts only. Use the original URLs in a normal browser or official copies shared privately. Record the source, pinpoint and review type here; return answers privately.
